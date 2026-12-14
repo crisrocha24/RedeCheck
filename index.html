@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- =====================================================
+         1. CONFIGURAÇÕES DO DOCUMENTO
+         ===================================================== -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RedeCheck - Monitoramento e diagnóstico de redes e infraestrutura.">
+
+    <title>RedeCheck | Monitoramento de Redes</title>
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Folha de estilos principal -->
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         2. ESTRUTURA PRINCIPAL
+         ===================================================== -->
+
+    <div class="aplicacao">
+
+        <!-- MENU LATERAL -->
+        <aside class="menu-lateral">
+
+            <div class="marca">
+                <div class="marca-icone">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+
+                <div class="marca-texto">
+                    <h1>RedeCheck</h1>
+                    <span>MONITORAMENTO DE REDES</span>
+                </div>
+            </div>
+
+            <!-- Navegação principal -->
+            <nav class="navegacao">
+
+                <span class="menu-titulo">GERENCIAMENTO</span>
+
+                <a href="#" class="menu-link ativo">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Painel inicial</span>
+                </a>
+
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-server"></i>
+                    <span>Dispositivos</span>
+                </a>
+
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Diagnóstico de rede</span>
+                </a>
+
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <span>Configuração de rede</span>
+                </a>
+
+                <span class="menu-titulo">MONITORAMENTO</span>
+
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Ocorrências</span>
+                </a>
+
+                <a href="#painel-historico" class="menu-link">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Histórico</span>
+                </a>
+
+                <a href="#" class="menu-link">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Relatórios</span>
+                </a>
+
+            </nav>
+
+            <!-- Identificação do sistema -->
+            <div class="menu-rodape">
+                <div class="indicador-online"></div>
+
+                <div>
+                    <strong>RedeCheck</strong>
+                    <span>Versão 1.0.0</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- =================================================
+             3. ÁREA PRINCIPAL
+             ================================================= -->
+
+        <main class="conteudo">
+
+            <!-- CABEÇALHO -->
+            <header class="cabecalho">
+
+                <div class="cabecalho-titulo">
+                    <span class="caminho">REDECHECK / PAINEL</span>
+                    <h2>Central de operações</h2>
+                    <p>Inteligência no diagnóstico de redes.</p>
+                </div>
+
+                <div class="cabecalho-status">
+                    <span class="status-ponto"></span>
+                    <span>SISTEMA INICIALIZADO</span>
+                </div>
+
+            </header>
+
+            <!-- =================================================
+                 4. INDICADORES DE REDE
+                 ================================================= -->
+
+            <section class="indicadores">
+
+                <article class="indicador">
+                    <div class="indicador-topo">
+                        <span>GATEWAY</span>
+                        <i class="fa-solid fa-router"></i>
+                    </div>
+
+                    <strong class="valor-status" id="valor-gateway">AGUARDANDO</strong>
+                    <span class="indicador-descricao">Roteador principal</span>
+                </article>
+
+
+                <article class="indicador">
+                    <div class="indicador-topo">
+                        <span>DNS</span>
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+
+                    <strong class="valor-status" id="valor-dns">AGUARDANDO</strong>
+
+                    <span class="indicador-descricao">
+                        Servidor de nomes:
+                        <span id="status-dns">AGUARDANDO</span>
+                    </span>
+                </article>
+
+                <article class="indicador">
+                    <div class="indicador-topo">
+                        <span>INTERNET</span>
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+
+                    <strong class="valor-status" id="valor-internet">AGUARDANDO</strong>
+                    <span class="indicador-descricao">Conectividade externa</span>
+                </article>
+
+                <article class="indicador">
+                    <div class="indicador-topo">
+                        <span>LATÊNCIA</span>
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+
+                    <strong class="valor-status" id="valor-latencia">-- ms</strong>
+                    <span class="indicador-descricao">Tempo de resposta</span>
+                </article>
+
+            </section>
+
+            <!-- =================================================
+                 5. TERMINAL DE DIAGNÓSTICO
+                 ================================================= -->
+
+            <section class="painel-terminal">
+
+                <div class="painel-topo">
+                    <div>
+                        <i class="fa-solid fa-terminal"></i>
+                        <h3>Terminal de diagnóstico</h3>
+                    </div>
+
+                    <div class="terminal-acoes">
+                        <span class="terminal-identificacao">REDECHECK_TERMINAL</span>
+
+                        <button type="button" id="botao-diagnostico">
+                            <i class="fa-solid fa-rotate"></i>
+                            Executar diagnóstico
+                        </button>
+                    </div>
+                </div>
+
+                <div class="terminal-conteudo">
+
+                    <p class="terminal-comando">
+                        <span>root@redecheck:~$</span>
+                        consultar-configuracao
+                    </p>
+
+                    <p class="terminal-mensagem" id="mensagem-terminal">
+                        Aguardando leitura das configurações de rede...
+                    </p>
+
+                    <p class="terminal-cursor">
+                        root@redecheck:~$ <span>_</span>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+            HISTÓRICO DE DIAGNÓSTICOS
+            Armazena os resultados das verificações anteriores.
+         =================================================== -->
+
+            <section class="painel-dispositivos" id="painel-historico">
+
+
+                <div class="painel-topo">
+                    <div>
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <h3>Histórico de diagnósticos</h3>
+                    </div>
+
+                    <div class="historico-acoes">
+                        <span class="contador" id="contador-historico">
+                            0 REGISTROS
+                        </span>
+
+                        <button type="button" id="botao-limpar-historico">
+                            <i class="fa-solid fa-trash"></i>
+                            Limpar histórico
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="tabela-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATA E HORA</th>
+                                <th>GATEWAY</th>
+                                <th>INTERNET</th>
+                                <th>DNS</th>
+                                <th>LATÊNCIA</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-historico">
+                            <tr>
+                                <td colspan="5" class="tabela-vazia">
+                                    Nenhum diagnóstico registrado.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 6. CONFIGURAÇÃO DE REDE
+                 Informações obtidas pelo backend Python.
+                 ================================================= -->
+
+            <section class="painel-dispositivos">
+
+                <div class="painel-topo">
+                    <div>
+                        <i class="fa-solid fa-network-wired"></i>
+                        <h3>Configuração de rede</h3>
+                    </div>
+
+                    <span class="contador" id="status-configuracao">
+                        AGUARDANDO DADOS
+                    </span>
+                </div>
+
+                <div class="tabela-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>CONFIGURAÇÃO</th>
+                                <th>VALOR IDENTIFICADO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Endereço IPv4</td>
+                                <td id="valor-ipv4">Aguardando...</td>
+                            </tr>
+
+                            <tr>
+                                <td>Máscara de sub-rede</td>
+                                <td id="valor-mascara">Aguardando...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =================================================
+                 7. DISPOSITIVOS MONITORADOS
+                 Futura integração com MySQL.
+                 ================================================= -->
+
+            <section class="painel-dispositivos" id="painel-dispositivos">
+
+                <div class="painel-topo">
+                    <div>
+                        <i class="fa-solid fa-server"></i>
+                        <h3>Dispositivos monitorados</h3>
+                    </div>
+
+                    <span class="contador" id="contador-dispositivos">
+                        0 DISPOSITIVOS
+                    </span>
+                </div>
+
+                <!-- Formulário de cadastro -->
+                <div class="formulario-dispositivo">
+
+                    <div class="campo-dispositivo">
+                        <label for="nome-dispositivo">Nome do dispositivo</label>
+                        <input type="text" id="nome-dispositivo" placeholder="Ex.: Roteador principal">
+                    </div>
+
+                    <div class="campo-dispositivo">
+                        <label for="ip-dispositivo">Endereço IPv4</label>
+                        <input type="text" id="ip-dispositivo" placeholder="Ex.: 192.168.1.1">
+                    </div>
+
+                    <button type="button" id="botao-adicionar-dispositivo">
+                        <i class="fa-solid fa-plus"></i>
+                        Adicionar dispositivo
+                    </button>
+
+                </div>
+
+                <!-- Tabela de dispositivos -->
+                <div class="tabela-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DISPOSITIVO</th>
+                                <th>ENDEREÇO IP</th>
+                                <th>TIPO</th>
+                                <th>STATUS</th>
+                                <th>LATÊNCIA</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-dispositivos">
+                            <tr>
+                                <td colspan="4" class="tabela-vazia">
+                                    Nenhum dispositivo cadastrado.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="rodape">
+                <span>RedeCheck © 2026</span>
+                <span>Inteligência no diagnóstico de redes.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Script principal -->
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

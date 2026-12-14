@@ -1,0 +1,838 @@
+
+/* =========================================================
+   REDECHECK
+   Monitoramento e Diagnóstico de Redes
+
+   IDENTIDADE VISUAL:
+   Terminal moderno + Central de Operações de TI.
+   ========================================================= */
+
+
+/* =========================================================
+   1. CONFIGURAÇÕES GERAIS
+   Cores, fontes, dimensões e variáveis globais.
+   ========================================================= */
+
+:root {
+
+    /* Paleta principal */
+    --fundo: #101714;
+    --fundo-secundario: #151E19;
+    --fundo-painel: #19231D;
+    --fundo-terminal: #0B110E;
+
+    /* Tons de verde */
+    --verde-principal: #244D3B;
+    --verde-destaque: #75D6A0;
+    --verde-secundario: #35A875;
+
+    /* Cores auxiliares */
+    --branco: #E8F0EA;
+    --texto: #C0CEC4;
+    --texto-secundario: #819389;
+    --borda: #293A31;
+
+    /* Estados */
+    --sucesso: #55C98A;
+    --alerta: #E8AD42;
+    --erro: #DC6262;
+
+    /* Dimensões */
+    --largura-menu: 225px;
+    --raio: 7px;
+
+    /* Transições */
+    --transicao: 0.2s ease;
+}
+
+
+/* =========================================================
+   2. RESET E CONFIGURAÇÕES DO DOCUMENTO
+   Padronização dos elementos e comportamento global.
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* =========================================================
+   3. ESTRUTURA PRINCIPAL
+   Organização do menu lateral e conteúdo.
+   ========================================================= */
+
+.aplicacao {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   4. MENU LATERAL
+   Navegação compacta e identidade do sistema.
+   ========================================================= */
+
+.menu-lateral {
+    width: var(--largura-menu);
+    min-width: var(--largura-menu);
+    background: var(--fundo-secundario);
+    border-right: 1px solid var(--borda);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 13px;
+}
+
+
+/* Identidade visual */
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 0 5px 22px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.marca-icone {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--verde-principal);
+    color: var(--verde-destaque);
+
+    border-radius: var(--raio);
+    font-size: 17px;
+}
+
+.marca-texto h1 {
+    color: var(--branco);
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+}
+
+.marca-texto span {
+    display: block;
+    margin-top: 3px;
+
+    color: var(--texto-secundario);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+
+
+/* Navegação */
+
+.navegacao {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding-top: 22px;
+}
+
+.menu-titulo {
+    margin: 14px 8px 8px;
+
+    color: var(--texto-secundario);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 37px;
+    padding: 0 10px;
+
+    color: var(--texto-secundario);
+    font-size: 12px;
+
+    border-radius: 5px;
+    transition: var(--transicao);
+}
+
+.menu-link i {
+    width: 16px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.menu-link:hover {
+    background: #202D25;
+    color: var(--branco);
+}
+
+.menu-link.ativo {
+    background: #213B2D;
+    color: var(--verde-destaque);
+    border-left: 2px solid var(--verde-destaque);
+}
+
+
+/* Rodapé do menu */
+
+.menu-rodape {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: auto;
+    padding: 14px 8px 0;
+
+    border-top: 1px solid var(--borda);
+}
+
+.indicador-online {
+    width: 7px;
+    height: 7px;
+
+    background: var(--sucesso);
+    border-radius: 50%;
+
+    box-shadow: 0 0 7px #55C98A80;
+}
+
+.menu-rodape strong {
+    display: block;
+    color: var(--texto);
+    font-size: 11px;
+}
+
+.menu-rodape span {
+    display: block;
+    margin-top: 3px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   5. ÁREA PRINCIPAL
+   Espaçamento e organização do conteúdo.
+   ========================================================= */
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+
+    padding: 27px 30px 18px;
+}
+
+
+/* =========================================================
+   6. CABEÇALHO
+   Título, descrição e situação do sistema.
+   ========================================================= */
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.caminho {
+    color: var(--verde-destaque);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cabecalho-titulo h2 {
+    margin-top: 7px;
+
+    color: var(--branco);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.cabecalho-titulo p {
+    margin-top: 5px;
+
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.cabecalho-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 11px;
+
+    background: #1B2B22;
+    border: 1px solid #2C4837;
+    border-radius: 5px;
+
+    color: var(--verde-destaque);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.status-ponto {
+    width: 6px;
+    height: 6px;
+
+    background: var(--sucesso);
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   7. INDICADORES DE REDE
+   Cartões compactos para informações de conectividade.
+   ========================================================= */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+.indicador {
+    min-width: 0;
+    padding: 14px;
+
+    background: var(--fundo-painel);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    transition: var(--transicao);
+}
+
+.indicador:hover {
+    border-color: #41654E;
+    transform: translateY(-2px);
+}
+
+.indicador-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.indicador-topo span {
+    color: var(--texto-secundario);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.indicador-topo i {
+    color: var(--verde-destaque);
+    font-size: 14px;
+}
+
+.valor-status {
+    display: block;
+    margin-top: 12px;
+
+    color: var(--branco);
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.indicador-descricao {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   8. PAINÉIS INTERNOS
+   Estilo compartilhado entre terminal e dispositivos.
+   ========================================================= */
+
+.painel-terminal,
+.painel-dispositivos {
+    margin-bottom: 16px;
+
+    background: var(--fundo-painel);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    overflow: hidden;
+}
+
+
+/* Cabeçalho dos painéis */
+
+.painel-topo {
+    min-height: 43px;
+    padding: 0 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+.painel-topo > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.painel-topo i {
+    color: var(--verde-destaque);
+    font-size: 12px;
+}
+
+.painel-topo h3 {
+    color: var(--branco);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.terminal-identificacao,
+.contador {
+    color: var(--texto-secundario);
+    font-size: 9px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   9. TERMINAL DE DIAGNÓSTICO
+   Aparência inspirada em terminais Linux.
+   ========================================================= */
+
+.terminal-conteudo {
+    min-height: 165px;
+    padding: 17px 18px;
+
+    background: var(--fundo-terminal);
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.terminal-comando {
+    color: var(--branco);
+    margin-bottom: 9px;
+}
+
+.terminal-comando span {
+    color: var(--verde-destaque);
+    font-weight: 600;
+}
+
+.terminal-mensagem {
+    color: #91A79A;
+    white-space: pre-line;
+}
+
+.terminal-cursor {
+    margin-top: 8px;
+    color: var(--verde-destaque);
+}
+
+.terminal-cursor span {
+    animation: piscar 1s infinite;
+}
+
+
+/* Animação do cursor */
+
+@keyframes piscar {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   10. TABELA DE DISPOSITIVOS
+   Apresentação compacta dos equipamentos monitorados.
+   ========================================================= */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+thead {
+    background: #151E19;
+}
+
+th {
+    padding: 12px 15px;
+
+    color: var(--texto-secundario);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 15px;
+
+    color: var(--texto);
+    font-size: 11px;
+
+    border-top: 1px solid var(--borda);
+}
+
+.tabela-vazia {
+    padding: 23px 15px;
+
+    color: var(--texto-secundario);
+    text-align: center;
+    white-space: normal;
+}
+
+
+/* =========================================================
+   11. RODAPÉ
+   Informações institucionais do sistema.
+   ========================================================= */
+
+.rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding-top: 5px;
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   12. RESPONSIVIDADE
+   Ajustes para tablets e dispositivos menores.
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    :root {
+        --largura-menu: 195px;
+    }
+
+    .conteudo {
+        padding: 23px 20px;
+    }
+
+    .indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .aplicacao {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+        min-width: 0;
+
+        padding: 13px;
+    }
+
+    .marca {
+        padding-bottom: 12px;
+    }
+
+    .navegacao {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding-top: 10px;
+        gap: 5px;
+    }
+
+    .menu-titulo {
+        width: 100%;
+        margin: 8px 5px 4px;
+    }
+
+    .menu-link {
+        min-height: 34px;
+        font-size: 10px;
+    }
+
+    .menu-rodape {
+        display: none;
+    }
+
+    .conteudo {
+        padding: 20px 13px;
+    }
+
+    .cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .indicadores {
+        gap: 8px;
+    }
+
+    .indicador {
+        padding: 11px;
+    }
+
+    .painel-topo {
+        padding: 0 10px;
+    }
+
+    .terminal-conteudo {
+        padding: 13px;
+        font-size: 10px;
+    }
+
+    .rodape {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================================
+   BOTÃO DE EXECUÇÃO DO DIAGNÓSTICO
+   ========================================================= */
+
+.terminal-acoes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#botao-diagnostico {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#botao-diagnostico:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#botao-diagnostico:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* =========================================================
+   GERENCIAMENTO DO HISTÓRICO
+   Botão de limpeza e identificação dos resultados.
+   ========================================================= */
+
+.historico-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#botao-limpar-historico {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#botao-limpar-historico:hover {
+    background: rgba(220, 70, 70, 0.12);
+    border-color: #dc4646;
+}
+
+.status-historico {
+    font-weight: 600;
+}
+
+.status-historico.online {
+    color: #35b879;
+}
+
+.status-historico.erro {
+    color: #e05b5b;
+}
+
+
+/* =========================================================
+   FORMULÁRIO DE CADASTRO DE DISPOSITIVOS
+   ========================================================= */
+
+.formulario-dispositivo {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.campo-dispositivo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.campo-dispositivo label {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo-dispositivo input {
+    width: 100%;
+    padding: 11px 12px;
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    color: var(--cor-texto);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo-dispositivo input:focus {
+    border-color: var(--cor-destaque);
+}
+
+.campo-dispositivo input::placeholder {
+    color: var(--cor-texto-secundario);
+    opacity: 0.7;
+}
+
+#botao-adicionar-dispositivo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: var(--cor-destaque);
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+}
+
+#botao-adicionar-dispositivo:hover {
+    opacity: 0.85;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 700px) {
+    .formulario-dispositivo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #botao-adicionar-dispositivo {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   BOTÃO DE REMOÇÃO DE DISPOSITIVOS
+   ========================================================= */
+
+.botao-remover {
+    background-color: transparent;
+    color: #e57373;
+    border: 1px solid #a94442;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.botao-remover:hover {
+    background-color: #a94442;
+    color: #ffffff;
+}
