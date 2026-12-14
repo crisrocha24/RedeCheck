@@ -45,7 +45,7 @@ A proposta é facilitar a análise inicial de problemas de rede e demonstrar, na
 ### 2. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/crisrocha24/RedeCheck.git
 ```
 
 ### 3. Acessar a pasta
