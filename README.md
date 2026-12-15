@@ -1,3 +1,4 @@
+
 # RedeCheck — Inteligência no Diagnóstico de Redes
 
 Aplicação desenvolvida para diagnóstico de conectividade, identificação de dispositivos e monitoramento de redes locais.
@@ -54,10 +55,12 @@ git clone https://github.com/crisrocha24/RedeCheck.git
 cd RedeCheck
 ```
 
-### 4. Instalar a dependência
+### 4. Instalar as dependências
+
+Instale todas as dependências listadas no arquivo `requirements.txt`:
 
 ```bash
-pip install flask
+pip install -r requirements.txt
 ```
 
 ### 5. Executar a aplicação
@@ -68,6 +71,8 @@ python app.py
 
 ### 6. Acessar no navegador
 
+Com a aplicação em execução, abra:
+
 ```text
 http://127.0.0.1:5000/
 ```
@@ -77,12 +82,13 @@ http://127.0.0.1:5000/
 ```text
 RedeCheck/
 │
-├── app.py          # Backend e rotas da API
-├── index.html      # Interface principal
-├── estilo.css      # Estilos da aplicação
-├── script.js       # Interatividade e integração com a API
-├── README.md       # Documentação do projeto
-└── .gitignore      # Arquivos ignorados pelo Git
+├── app.py           # Backend e rotas da API
+├── index.html       # Interface principal
+├── estilo.css       # Estilos da aplicação
+├── script.js        # Interatividade e integração com a API
+├── requirements.txt # Dependências do projeto
+├── README.md        # Documentação do projeto
+└── .gitignore       # Arquivos ignorados pelo Git
 ```
 
 ## Aprendizados e conhecimentos aplicados
