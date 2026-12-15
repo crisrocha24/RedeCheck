@@ -4,12 +4,12 @@
    ========================================================= */
 
 const botoesMenu = document.querySelectorAll(".menu-lateral nav a");
-
+const botaoExportar = document.getElementById("botao-exportar");
+const conteudoTerminal = document.querySelector(".terminal-conteudo");
 const campoGateway = document.getElementById("valor-gateway");
 const campoDns = document.getElementById("valor-dns");
 const campoInternet = document.getElementById("valor-internet");
 const campoLatencia = document.getElementById("valor-latencia");
-
 const campoIpv4 = document.getElementById("valor-ipv4");
 const campoMascara = document.getElementById("valor-mascara");
 
@@ -143,10 +143,9 @@ function registrarHistorico(registro) {
    2. NAVEGAÇÃO DO MENU
    Destaca a opção selecionada na barra lateral.
    ========================================================= */
-
+   
 botoesMenu.forEach((botao) => {
-    botao.addEventListener("click", (evento) => {
-        evento.preventDefault();
+    botao.addEventListener("click", () => {
 
         // Remove a seleção das demais opções.
         botoesMenu.forEach((item) => {
@@ -155,9 +154,9 @@ botoesMenu.forEach((botao) => {
 
         // Destaca a opção clicada.
         botao.classList.add("ativo");
+
     });
 });
-
 
 /* =========================================================
    3. FUNÇÕES AUXILIARES
@@ -748,3 +747,44 @@ botaoLimparHistorico.addEventListener("click", () => {
 
     alert("Histórico apagado com sucesso!");
 });
+
+/* =========================================================
+   EXPORTAÇÃO DO RELATÓRIO
+   Gera um arquivo TXT com o conteúdo do diagnóstico.
+   ========================================================= */
+
+function exportarRelatorio() {
+
+    // Captura o conteúdo apresentado no terminal.
+    const relatorio = conteudoTerminal.innerText.trim();
+
+    // Verifica se existe algum resultado para exportar.
+    if (!relatorio) {
+        alert("Não existe relatório disponível para exportação.");
+        return;
+    }
+
+    // Cria o arquivo de texto.
+    const arquivo = new Blob(
+        [relatorio],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    // Cria um endereço temporário para o arquivo.
+    const enderecoArquivo = URL.createObjectURL(arquivo);
+
+    // Cria um link para realizar o download.
+    const linkDownload = document.createElement("a");
+
+    linkDownload.href = enderecoArquivo;
+    linkDownload.download = "relatorio-redecheck.txt";
+
+    // Executa o download.
+    linkDownload.click();
+
+    // Libera o endereço temporário.
+    URL.revokeObjectURL(enderecoArquivo);
+}
+
+// Evento do botão de exportação.
+botaoExportar.addEventListener("click", exportarRelatorio);

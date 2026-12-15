@@ -46,27 +46,25 @@
 
                 <span class="menu-titulo">GERENCIAMENTO</span>
 
-                <a href="#" class="menu-link ativo">
+                <a href="#painel-inicial" class="menu-link ativo">
                     <i class="fa-solid fa-chart-line"></i>
                     <span>Painel inicial</span>
                 </a>
 
-                <a href="#" class="menu-link">
+                <a href="#painel-dispositivos" class="menu-link">
                     <i class="fa-solid fa-server"></i>
                     <span>Dispositivos</span>
                 </a>
 
-                <a href="#" class="menu-link">
+                <a href="#painel-diagnostico" class="menu-link">
                     <i class="fa-solid fa-stethoscope"></i>
                     <span>Diagnóstico de rede</span>
                 </a>
 
-                <a href="#" class="menu-link">
+                <a href="#painel-configuracao" class="menu-link">
                     <i class="fa-solid fa-network-wired"></i>
                     <span>Configuração de rede</span>
                 </a>
-
-                <span class="menu-titulo">MONITORAMENTO</span>
 
                 <a href="#" class="menu-link">
                     <i class="fa-solid fa-triangle-exclamation"></i>
@@ -123,7 +121,7 @@
                  4. INDICADORES DE REDE
                  ================================================= -->
 
-            <section class="indicadores">
+            <section class="indicadores" id="painel-inicial">
 
                 <article class="indicador">
                     <div class="indicador-topo">
@@ -176,7 +174,7 @@
                  5. TERMINAL DE DIAGNÓSTICO
                  ================================================= -->
 
-            <section class="painel-terminal">
+            <section class="painel-terminal" id="painel-diagnostico">
 
                 <div class="painel-topo">
                     <div>
@@ -190,6 +188,11 @@
                         <button type="button" id="botao-diagnostico">
                             <i class="fa-solid fa-rotate"></i>
                             Executar diagnóstico
+                        </button>
+
+                        <button type="button" id="botao-exportar">
+                            <i class="fa-solid fa-download"></i>
+                            Exportar relatório
                         </button>
                     </div>
                 </div>
@@ -272,7 +275,7 @@
                  Informações obtidas pelo backend Python.
                  ================================================= -->
 
-            <section class="painel-dispositivos">
+            <section class="painel-dispositivos" id="painel-configuracao">
 
                 <div class="painel-topo">
                     <div>

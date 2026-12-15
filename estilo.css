@@ -657,39 +657,49 @@ td {
 }
 
 /* =========================================================
-   BOTÃO DE EXECUÇÃO DO DIAGNÓSTICO
+   BOTÕES DO TERMINAL
+   Execução e exportação dos relatórios.
    ========================================================= */
 
 .terminal-acoes {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
 }
 
-#botao-diagnostico {
+#botao-diagnostico,
+#botao-exportar {
     display: flex;
     align-items: center;
     gap: 8px;
+
     padding: 9px 13px;
-    border: 1px solid var(--line);
+
+    border: 1px solid var(--borda);
     border-radius: 6px;
+
     background: transparent;
-    color: inherit;
+    color: var(--texto);
+
     font: inherit;
     font-size: 12px;
+
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: var(--transicao);
 }
 
-#botao-diagnostico:hover {
-    background: rgba(255, 255, 255, 0.08);
+#botao-diagnostico:hover,
+#botao-exportar:hover {
+    background: rgba(117, 214, 160, 0.08);
+    border-color: var(--verde-destaque);
+    color: var(--verde-destaque);
 }
 
-#botao-diagnostico:disabled {
+#botao-diagnostico:disabled,
+#botao-exportar:disabled {
     opacity: 0.5;
     cursor: wait;
 }
-
 
 /* =========================================================
    GERENCIAMENTO DO HISTÓRICO
