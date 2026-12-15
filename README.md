@@ -5,6 +5,12 @@ Aplicação desenvolvida para diagnóstico de conectividade, identificação de 
 
 O RedeCheck nasceu como um projeto prático de estudos em Ciência da Computação, com o objetivo de aplicar conhecimentos de programação, suporte técnico e infraestrutura de TI em uma ferramenta funcional.
 
+## 🖥️ Interface do projeto
+
+A imagem abaixo apresenta o painel principal do RedeCheck, com indicadores de conectividade, informações da rede e terminal de diagnóstico.
+
+![Painel principal do RedeCheck](Redecheck.png)
+
 ## Sobre o projeto
 
 O RedeCheck reúne verificações de rede em uma interface de monitoramento, permitindo consultar informações de conectividade, acompanhar dispositivos e visualizar resultados de diagnósticos.
@@ -46,7 +52,7 @@ A proposta é facilitar a análise inicial de problemas de rede e demonstrar, na
 ### 2. Clonar o repositório
 
 ```bash
-git clone https://github.com/crisrocha24/RedeCheck.git
+git clone URL_DO_REPOSITORIO
 ```
 
 ### 3. Acessar a pasta
